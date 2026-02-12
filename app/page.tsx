@@ -281,9 +281,13 @@ export default function Home() {
       '**Meeting Reminder Summary**\n\nSuccessfully scanned Google Calendar and found 5 upcoming meetings requiring reminders.\n\n**Notifications Sent:**\n- Email reminders: 5 sent via Gmail\n- Slack notifications: 3 sent to #team-calendar\n\n**Upcoming Highlights:**\n- Product Team Standup in 10 minutes\n- Client Demo with Acme Corp this afternoon\n- Sprint Planning session scheduled for 4 PM\n\nAll reminder notifications have been delivered successfully.',
   }
 
-  // Fetch schedules on mount
+  // Fetch schedules and initial meetings on mount
   useEffect(() => {
     fetchScheduleData()
+    // Automatically fetch real meetings on load
+    if (!sampleDataEnabled) {
+      handleInitialFetch()
+    }
   }, [])
 
   // Toggle sample data
@@ -291,9 +295,27 @@ export default function Home() {
     if (sampleDataEnabled) {
       setAgentResponse(sampleResponse)
     } else {
-      setAgentResponse(null)
+      // When disabling sample data, fetch real data
+      handleInitialFetch()
     }
   }, [sampleDataEnabled])
+
+  const handleInitialFetch = async () => {
+    setLoading(true)
+    try {
+      const result: AIAgentResponse = await callAIAgent(
+        'Check for upcoming meetings and send reminders',
+        AGENT_ID
+      )
+      if (result.success && result.response?.result) {
+        setAgentResponse(result.response.result as MeetingReminderResponse)
+      }
+    } catch (error) {
+      console.error('Error fetching meetings:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const fetchScheduleData = async () => {
     const result = await getSchedulesForAgent(AGENT_ID)
