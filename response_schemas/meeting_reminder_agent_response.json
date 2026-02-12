@@ -1,0 +1,44 @@
+{
+  "agent_name": "Meeting Reminder Agent",
+  "agent_id": "698e347343d49bda6d7c03a4",
+  "description": "Fetches upcoming meetings from Google Calendar, identifies meetings starting within 10-15 minutes, and sends formatted reminder notifications via Gmail and Slack with meeting title, time, duration, attendees, location/link, description, and quick join button",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "meetings_found": "number",
+      "reminders_sent": "number",
+      "details": [
+        {
+          "meeting_title": "string",
+          "start_time": "string",
+          "duration_minutes": "number",
+          "attendees_count": "number",
+          "gmail_sent": "boolean",
+          "slack_sent": "boolean",
+          "meeting_link": "string"
+        }
+      ],
+      "summary": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "meetings_found": 0,
+      "reminders_sent": 0,
+      "details": [
+        {
+          "meeting_title": "Title of the meeting",
+          "start_time": "Meeting start time",
+          "duration_minutes": 0,
+          "attendees_count": 0,
+          "gmail_sent": false,
+          "slack_sent": false,
+          "meeting_link": "sample"
+        }
+      ],
+      "summary": "Summary of the reminder process"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "agents": [
+    {
+      "agent_id": "698e347343d49bda6d7c03a4",
+      "name": "Meeting Reminder Agent",
+      "type": "text",
+      "description": "Fetches upcoming meetings from Google Calendar, identifies meetings starting within 10-15 minutes, and sends formatted reminder notifications via Gmail and Slack",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "actions": ["GOOGLECALENDAR_LIST_EVENTS", "GOOGLECALENDAR_GET_EVENT"]
+        },
+        {
+          "tool_name": "gmail",
+          "tool_source": "composio",
+          "actions": ["GMAIL_SEND_EMAIL"]
+        },
+        {
+          "tool_name": "slackbot",
+          "tool_source": "composio",
+          "actions": ["SLACK_CHAT_POST_MESSAGE"]
+        }
+      ],
+      "scheduled": true
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "698e3477ebe6fd87d1dcc1f0",
+      "agent_id": "698e347343d49bda6d7c03a4",
+      "agent_name": "Meeting Reminder Agent",
+      "cron_expression": "*/5 * * * *",
+      "timezone": "UTC",
+      "message": "Check calendar for upcoming meetings and send reminders",
+      "is_active": true,
+      "next_run_time": "2026-02-12T20:15:00Z",
+      "description": "Runs every 5 minutes to check for upcoming meetings"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Scheduler Trigger (Every 5 min)",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "meeting_reminder_agent",
+        "type": "Agent",
+        "label": "Meeting Reminder Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Reminder Sent",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "meeting_reminder_agent"
+      },
+      {
+        "source": "meeting_reminder_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "created_at": "2026-02-12T20:13:43Z",
+  "prd_specification": {
+    "agent_type": "Single",
+    "agent_name": "Meeting Reminder Agent",
+    "description": "Fetches upcoming meetings from Google Calendar, identifies meetings starting within 10-15 minutes, and sends formatted reminder notifications via Gmail and Slack with meeting title, time, duration, attendees, location/link, description, and quick join button",
+    "tools": ["Google Calendar", "Gmail", "Slack"],
+    "trigger": "Scheduled: Every 5 minutes",
+    "provider": "OpenAI",
+    "model": "gpt-4.1",
+    "temperature": 0.2,
+    "top_p": 1
+  }
+}
